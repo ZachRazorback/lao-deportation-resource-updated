@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Returning Home — A Guide for Lao Families Facing Deportation</title>
+<style>
+  :root{
+    --bg:#0f1b2d;
+    --panel:#16263d;
+    --panel-2:#1d3350;
+    --ink:#0f1b2d;
+    --paper:#fbf9f4;
+    --paper-2:#f2ede3;
+    --teal:#1f8a8a;
+    --teal-d:#136b6b;
+    --gold:#e0a33e;
+    --gold-d:#c4862a;
+    --rust:#c0492f;
+    --line:#e2dccf;
+    --muted:#5d6b7a;
+    --ok:#2f8f5b;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(15,27,45,.10);
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans Lao", "Phetsarath OT", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);
+    line-height:1.6;font-size:17px;
+  }
+  /* ---- language visibility ---- */
+  body[data-lang="en"] .lo{display:none}
+  body[data-lang="lo"] .en{display:none}
+  body[data-lang="lo"]{font-size:17.5px}
+
+  a{color:var(--teal-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* ---- top emergency bar ---- */
+  .emergency{background:var(--rust);color:#fff;font-weight:600;text-align:center;padding:10px 16px;font-size:15px}
+  .emergency a{color:#fff;text-decoration:underline}
+
+  /* ---- header ---- */
+  header.site{background:var(--bg);color:#fff;padding:18px 0}
+  .site-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--gold),var(--rust));display:grid;place-items:center;font-size:24px}
+  .brand h1{font-size:20px;margin:0;line-height:1.15;font-weight:700}
+  .brand p{margin:2px 0 0;font-size:13px;color:#b9c4d1}
+  .langtoggle{display:flex;background:#22344f;border-radius:999px;padding:4px;gap:2px}
+  .langtoggle button{border:0;background:transparent;color:#cdd7e3;font-weight:600;
+    padding:7px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-family:inherit}
+  .langtoggle button.active{background:var(--gold);color:#1a1206}
+
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(180deg,#16263d, #0f1b2d);color:#fff;padding:42px 0 56px}
+  .hero h2{font-size:30px;margin:0 0 12px;line-height:1.2;max-width:760px}
+  .hero p.lead{font-size:18px;color:#cdd7e3;max-width:680px;margin:0 0 8px}
+  .badge{display:inline-block;background:#22344f;color:#9fd0d0;
+    border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;margin-bottom:18px;border:1px solid #2f4a66}
+
+  /* ---- audience cards ---- */
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .path{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:22px;
+    box-shadow:var(--shadow);border-top:5px solid var(--teal);display:flex;flex-direction:column;cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;text-align:left}
+  .path:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  .path:nth-child(2){border-top-color:var(--gold)}
+  .path:nth-child(3){border-top-color:var(--rust)}
+  .path .ico{font-size:30px;margin-bottom:8px}
+  .path h3{margin:0 0 6px;font-size:18px}
+  .path p{margin:0;color:var(--muted);font-size:14.5px}
+  .path .go{margin-top:14px;font-weight:600;color:var(--teal-d)}
+
+  /* ---- section blocks ---- */
+  main{padding:10px 0 60px}
+  .section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;margin:26px 0;box-shadow:var(--shadow);scroll-margin-top:20px}
+  .section > h2{margin:0 0 4px;font-size:24px;display:flex;align-items:center;gap:10px}
+  .section .kicker{color:var(--teal-d);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .section .intro{color:var(--muted);margin:6px 0 18px;font-size:16px}
+
+  h4.step{font-size:17px;margin:22px 0 6px;padding-left:14px;border-left:4px solid var(--gold)}
+
+  /* steps as numbered */
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+  ol.steps > li{counter-increment:s;position:relative;padding:14px 14px 14px 56px;margin:10px 0;
+    background:var(--paper-2);border-radius:10px}
+  ol.steps > li::before{content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;
+    background:var(--teal);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+  ol.steps > li strong{display:block;margin-bottom:2px}
+  ol.steps > li .note{font-size:14px;color:var(--muted)}
+
+  /* checklist */
+  .check{background:var(--paper-2);border-radius:10px;padding:8px 16px;margin:14px 0}
+  .check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #d9d2c2;cursor:pointer}
+  .check label:last-child{border-bottom:0}
+  .check input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:0 0 auto}
+  .check .ttl{font-weight:600}
+  .check .sub{font-size:13.5px;color:var(--muted)}
+
+  .callout{border-left:4px solid var(--rust);background:#fbeee9;padding:14px 16px;border-radius:8px;margin:16px 0;font-size:15px}
+  .callout.tip{border-left-color:var(--teal);background:#e9f4f4}
+  .callout.warn{border-left-color:var(--gold-d);background:#fbf2dd}
+  .callout strong{display:block;margin-bottom:2px}
+
+  /* org directory */
+  .orgs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+  .org{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper)}
+  .org h4{margin:0 0 4px;font-size:16px}
+  .org .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    background:#e9f4f4;color:var(--teal-d);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+  .org .tag.laos{background:#fbf2dd;color:var(--gold-d)}
+  .org p{margin:6px 0;font-size:14px;color:var(--muted)}
+  .org .contact{font-size:14px;font-weight:600}
+
+  table.facts{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  table.facts td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.facts td:first-child{font-weight:600;width:42%;color:var(--ink)}
+
+  details.faq{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--paper);overflow:hidden}
+  details.faq summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--teal-d);font-weight:700;font-size:20px}
+  details.faq[open] summary::after{content:"–"}
+  details.faq .body{padding:0 16px 16px;color:#34414f;font-size:15px}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .pill{background:#eef1f4;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:#33495f}
+
+  footer.site{background:var(--bg);color:#aab6c4;padding:30px 0;font-size:14px}
+  footer.site a{color:#cfe0e0}
+  .disclaimer{background:#fbf2dd;border:1px solid var(--gold);border-radius:10px;padding:16px;font-size:14px;color:#5a4a25;margin:24px 0}
+
+  .backtop{display:inline-block;margin-top:14px;font-size:14px;color:var(--teal-d);font-weight:600}
+
+  @media(max-width:760px){
+    .paths{grid-template-columns:1fr}
+    .orgs{grid-template-columns:1fr}
+    .hero h2{font-size:24px}
+    .section{padding:22px 18px}
+    table.facts td:first-child{width:50%}
+  }
+  @media print{
+    .emergency,.langtoggle,.path .go,.backtop,header.site .badge{display:none}
+    body{font-size:12px;background:#fff}
+    .section{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body data-lang="en">
+
+<!-- EMERGENCY BAR -->
+<div class="emergency">
+  <span class="en">⚠️ If ICE is at your door right now: do <u>not</u> open it. Ask for a warrant signed by a judge. Call a Rapid Response Network. <a href="#rights">Know Your Rights →</a></span>
+  <span class="lo">⚠️ ຖ້າ ICE ຢູ່ປະຕູຂອງທ່ານດຽວນີ້: <u>ຢ່າ</u> ເປີດປະຕູ. ຂໍໝາຍຈັບທີ່ເຊັນໂດຍຜູ້ພິພາກສາ. ໂທຫາ Rapid Response Network. <a href="#rights">ຮູ້ສິດຂອງທ່ານ →</a></span>
+</div>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="wrap site-top">
+    <div class="brand">
+      <div class="mark">🪷</div>
+      <div>
+        <h1>
+          <span class="en">Returning Home</span>
+          <span class="lo">ກັບຄືນບ້ານ</span>
+        </h1>
+        <p>
+          <span class="en">A guide for Lao families facing deportation — in the U.S. and in Laos</span>
+          <span class="lo">ຄູ່ມືສຳລັບຄອບຄົວລາວທີ່ກຳລັງປະເຊີນກັບການເນລະເທດ — ໃນສະຫະລັດ ແລະ ໃນລາວ</span>
+        </p>
+      </div>
+    </div>
+    <div class="langtoggle" role="group" aria-label="Language">
+      <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+      <button id="btn-lo" onclick="setLang('lo')">ລາວ</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">
+      <span class="en">PROTOTYPE · Built from public legal-aid resources</span>
+      <span class="lo">ຕົ້ນແບບ · ສ້າງຈາກແຫຼ່ງຊ່ວຍເຫຼືອທາງກົດໝາຍສາທາລະນະ</span>
+    </span>
+    <h2>
+      <span class="en">One link that explains everything a family needs to do — so no one has to repeat it from scratch.</span>
+      <span class="lo">ລິ້ງດຽວທີ່ອະທິບາຍທຸກສິ່ງທີ່ຄອບຄົວຕ້ອງເຮັດ — ເພື່ອບໍ່ໃຫ້ໃຜຕ້ອງອະທິບາຍຄືນໃໝ່ທຸກຄັ້ງ.</span>
+    </h2>
+    <p class="lead">
+      <span class="en">Over 4,800 people ICE considers Lao nationals have removal orders. Many are refugee families who fled the "Secret War." When someone is detained or deported, families and the few attorneys helping them end up explaining the same steps over and over. This page gathers those steps in one place — for the person in the U.S., for the family supporting them, and for the sponsor family in Laos.</span>
+      <span class="lo">ມີຫຼາຍກວ່າ 4,800 ຄົນທີ່ ICE ຖືວ່າເປັນຄົນສັນຊາດລາວ ມີຄຳສັ່ງເນລະເທດ. ຫຼາຍຄົນແມ່ນຄອບຄົວຊາວອົບພະຍົບທີ່ໜີຈາກ "ສົງຄາມລັບ". ເມື່ອມີຄົນຖືກກັກຕົວ ຫຼື ຖືກເນລະເທດ, ຄອບຄົວ ແລະ ທະນາຍຄວາມຈຳນວນໜ້ອຍທີ່ຊ່ວຍ ຕ້ອງອະທິບາຍຂັ້ນຕອນເກົ່າຊ້ຳໆ. ໜ້ານີ້ເກັບລວມຂັ້ນຕອນເຫຼົ່ານັ້ນໄວ້ບ່ອນດຽວ — ສຳລັບຄົນທີ່ຢູ່ສະຫະລັດ, ຄອບຄົວທີ່ສະໜັບສະໜູນ, ແລະ ຄອບຄົວຜູ້ອຸປະຖຳໃນລາວ.</span>
+    </p>
+
+    <div class="paths">
+      <a class="path" href="#detained">
+        <div class="ico">🛡️</div>
+        <h3><span class="en">I'm facing deportation</span><span class="lo">ຂ້ອຍກຳລັງປະເຊີນກັບການເນລະເທດ</span></h3>
+        <p><span class="en">You have a removal order or an ICE check-in. What to do now to protect yourself.</span><span class="lo">ທ່ານມີຄຳສັ່ງເນລະເທດ ຫຼື ນັດກວດກາ ICE. ສິ່ງທີ່ຕ້ອງເຮັດດຽວນີ້.</span></p>
+        <span class="go"><span class="en">Start here →</span><span class="lo">ເລີ່ມທີ່ນີ້ →</span></span>
+      </a>
+      <a class="path" href="#family-us">
+        <div class="ico">📋</div>
+        <h3><span class="en">My loved one is detained</span><span class="lo">ຄົນຮັກຂອງຂ້ອຍຖືກກັກຕົວ</span></h3>
+        <p><span class="en">Find them, get them legal help, and gather the documents that matter.</span><span class="lo">ຊອກຫາເຂົາ, ຫາຄວາມຊ່ວຍເຫຼືອທາງກົດໝາຍ, ແລະ ເກັບເອກະສານທີ່ສຳຄັນ.</span></p>
+        <span class="go"><span class="en">Start here →</span><span class="lo">ເລີ່ມທີ່ນີ້ →</span></span>
+      </a>
+      <a class="path" href="#sponsor">
+        <div class="ico">🤝</div>
+        <h3><span class="en">I'm a sponsor family in Laos</span><span class="lo">ຂ້ອຍເປັນຄອບຄົວຜູ້ອຸປະຖຳໃນລາວ</span></h3>
+        <p><span class="en">Your relative is being sent to Laos. How to sponsor, settle, and get them documented.</span><span class="lo">ຍາດຂອງທ່ານກຳລັງຖືກສົ່ງໄປລາວ. ວິທີອຸປະຖຳ ແລະ ຈັດການເອກະສານ.</span></p>
+        <span class="go"><span class="en">Start here →</span><span class="lo">ເລີ່ມທີ່ນີ້ →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>⚖️ <span class="en">This is information, not legal advice.</span><span class="lo">ນີ້ແມ່ນຂໍ້ມູນ, ບໍ່ແມ່ນຄຳແນະນຳທາງກົດໝາຍ.</span></strong>
+    <span class="en">Every case is different and immigration law changes constantly. Always have a licensed immigration attorney review your specific case. For matters inside Laos, consult a licensed Lao attorney. This prototype gathers resources from established legal-aid groups — it does not replace them.</span>
+    <span class="lo">ແຕ່ລະກໍລະນີແຕກຕ່າງກັນ ແລະ ກົດໝາຍຄົນເຂົ້າເມືອງປ່ຽນແປງຕະຫຼອດ. ໃຫ້ທະນາຍຄວາມຄົນເຂົ້າເມືອງທີ່ມີໃບອະນຸຍາດກວດສອບກໍລະນີຂອງທ່ານສະເໝີ. ສຳລັບເລື່ອງພາຍໃນລາວ, ໃຫ້ປຶກສາທະນາຍຄວາມລາວທີ່ມີໃບອະນຸຍາດ. ຕົ້ນແບບນີ້ພຽງແຕ່ເກັບລວມຊັບພະຍາກອນ — ບໍ່ໄດ້ທົດແທນພວກເຂົາ.</span>
+  </div>
+
+  <!-- ===== KNOW YOUR RIGHTS ===== -->
+  <section class="section" id="rights">
+    <span class="kicker"><span class="en">Right now</span><span class="lo">ດຽວນີ້</span></span>
+    <h2>🛡️ <span class="en">Know your rights with ICE</span><span class="lo">ຮູ້ສິດຂອງທ່ານກັບ ICE</span></h2>
+    <p class="intro"><span class="en">These rights apply to everyone in the U.S., regardless of immigration status.</span><span class="lo">ສິດເຫຼົ່ານີ້ນຳໃຊ້ກັບທຸກຄົນໃນສະຫະລັດ ບໍ່ວ່າສະຖານະຄົນເຂົ້າເມືອງຈະເປັນແນວໃດ.</span></p>
+
+    <h4 class="step"><span class="en">If ICE comes to your door</span><span class="lo">ຖ້າ ICE ມາທີ່ປະຕູຂອງທ່ານ</span></h4>
+    <ol class="steps">
+      <li><strong><span class="en">Do not open the door.</span><span class="lo">ຢ່າເປີດປະຕູ.</span></strong><span class="note en">ICE cannot enter without permission or a warrant signed by a judge. Opening the door can count as permission.</span><span class="note lo">ICE ເຂົ້າບໍ່ໄດ້ຖ້າບໍ່ມີການອະນຸຍາດ ຫຼື ໝາຍຈັບທີ່ເຊັນໂດຍຜູ້ພິພາກສາ. ການເປີດປະຕູອາດຖືກນັບເປັນການອະນຸຍາດ.</span></li>
+      <li><strong><span class="en">Ask which agency they are with.</span><span class="lo">ຖາມວ່າເຂົາມາຈາກໜ່ວຍງານໃດ.</span></strong><span class="note en">ICE officers often falsely claim to be "police." Speak through the closed door.</span><span class="note lo">ເຈົ້າໜ້າທີ່ ICE ມັກອ້າງວ່າເປັນ "ຕຳຫຼວດ". ເວົ້າຜ່ານປະຕູທີ່ປິດໄວ້.</span></li>
+      <li><strong><span class="en">Ask them to slide the warrant under the door.</span><span class="lo">ຂໍໃຫ້ເຂົາສອດໝາຍຈັບໃຕ້ປະຕູ.</span></strong><span class="note en">Check the signature. A warrant signed by a deportation officer is NOT the same as one signed by a judge and does not let them in.</span><span class="note lo">ກວດເບິ່ງລາຍເຊັນ. ໝາຍຈັບທີ່ເຊັນໂດຍເຈົ້າໜ້າທີ່ເນລະເທດ ບໍ່ຄືກັນກັບທີ່ເຊັນໂດຍຜູ້ພິພາກສາ ແລະ ບໍ່ໃຫ້ເຂົາເຂົ້າ.</span></li>
+      <li><strong><span class="en">You have the right to stay silent and to speak to a lawyer.</span><span class="lo">ທ່ານມີສິດທີ່ຈະງຽບ ແລະ ໄດ້ລົມກັບທະນາຍຄວາມ.</span></strong><span class="note en">You do not have to answer questions about where you were born or your status.</span><span class="note lo">ທ່ານບໍ່ຈຳເປັນຕ້ອງຕອບຄຳຖາມກ່ຽວກັບບ່ອນເກີດ ຫຼື ສະຖານະຂອງທ່ານ.</span></li>
+    </ol>
+
+    <div class="callout tip">
+      <strong><span class="en">Print a "red card"</span><span class="lo">ພິມ "ບັດແດງ"</span></strong>
+      <span class="en">Keep cards by your door that state you do not consent to entry and wish to remain silent. Free, printable in English, Hmong, and other languages from the Immigrant Legal Resource Center (ilrc.org).</span>
+      <span class="lo">ເກັບບັດໄວ້ໃກ້ປະຕູ ທີ່ບອກວ່າທ່ານບໍ່ຍິນຍອມໃຫ້ເຂົ້າ ແລະ ຕ້ອງການງຽບ. ດາວໂຫຼດ ແລະ ພິມຟຣີ ເປັນພາສາອັງກິດ, ມົ້ງ ແລະ ອື່ນໆ ຈາກ Immigrant Legal Resource Center (ilrc.org).</span>
+    </div>
+
+    <div class="callout warn">
+      <strong><span class="en">An earlier-than-scheduled ICE check-in?</span><span class="lo">ນັດ ICE ໄວກວ່າກຳນົດ?</span></strong>
+      <span class="en">It may mean they plan to detain you. Bring documents, but call a legal-aid line first (see directory below) to ask whether raids are happening.</span>
+      <span class="lo">ມັນອາດໝາຍຄວາມວ່າເຂົາວາງແຜນກັກຕົວທ່ານ. ນຳເອກະສານໄປ, ແຕ່ໂທຫາສາຍຊ່ວຍເຫຼືອທາງກົດໝາຍກ່ອນ (ເບິ່ງລາຍຊື່ດ້ານລຸ່ມ).</span>
+    </div>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+  <!-- ===== PATH 1: FACING DEPORTATION ===== -->
+  <section class="section" id="detained">
+    <span class="kicker"><span class="en">Path 1 · In the U.S.</span><span class="lo">ເສັ້ນທາງ 1 · ໃນສະຫະລັດ</span></span>
+    <h2>🛡️ <span class="en">You're facing deportation</span><span class="lo">ທ່ານກຳລັງປະເຊີນກັບການເນລະເທດ</span></h2>
+    <p class="intro"><span class="en">If you have a final removal order, your case may not be over. Several legal options can still apply. Act early — before an ICE check-in turns into detention.</span><span class="lo">ຖ້າທ່ານມີຄຳສັ່ງເນລະເທດສຸດທ້າຍ, ກໍລະນີຂອງທ່ານອາດຍັງບໍ່ສິ້ນສຸດ. ຍັງມີທາງເລືອກທາງກົດໝາຍຫຼາຍຢ່າງ. ດຳເນີນການແຕ່ເນີ່ນໆ — ກ່ອນທີ່ການກວດກາ ICE ຈະກາຍເປັນການກັກຕົວ.</span></p>
+
+    <ol class="steps">
+      <li><strong><span class="en">Request your immigration file and criminal records.</span><span class="lo">ຂໍແຟ້ມຄົນເຂົ້າເມືອງ ແລະ ປະຫວັດອາຊະຍາກຳຂອງທ່ານ.</span></strong><span class="note en">File a FOIA request to get your full record. An attorney needs these to find options. (Asian Law Caucus and AALDEF both publish step-by-step FOIA guides.)</span><span class="note lo">ຍື່ນຄຳຮ້ອງ FOIA ເພື່ອເອົາບັນທຶກເຕັມຂອງທ່ານ. ທະນາຍຄວາມຕ້ອງການສິ່ງເຫຼົ່ານີ້ເພື່ອຊອກຫາທາງເລືອກ.</span></li>
+      <li><strong><span class="en">Have an immigration attorney review your case.</span><span class="lo">ໃຫ້ທະນາຍຄວາມຄົນເຂົ້າເມືອງກວດສອບກໍລະນີ.</span></strong><span class="note en">Immigration law changes often — a case that seemed closed years ago may be reopenable today. Use the National Immigration Legal Services Directory if you're outside California.</span><span class="note lo">ກົດໝາຍປ່ຽນເລື້ອຍໆ — ກໍລະນີທີ່ປິດໄປຫຼາຍປີກ່ອນ ອາດເປີດຄືນໄດ້ມື້ນີ້.</span></li>
+      <li><strong><span class="en">Ask about post-conviction relief.</span><span class="lo">ຖາມກ່ຽວກັບການບັນເທົາຫຼັງການຕັດສິນ.</span></strong><span class="note en">Vacating a conviction can remove the basis for deportation. A governor's pardon (state) or presidential pardon (federal) may also help for some convictions. Note: a simple expungement usually does NOT help.</span><span class="note lo">ການລົບລ້າງການຕັດສິນອາດເອົາພື້ນຖານຂອງການເນລະເທດອອກ. ການໃຫ້ອະໄພຈາກຜູ້ວ່າການລັດ ຫຼື ປະທານາທິບໍດີ ກໍອາດຊ່ວຍໄດ້.</span></li>
+      <li><strong><span class="en">If detained indefinitely, ask about a habeas petition.</span><span class="lo">ຖ້າຖືກກັກຕົວແບບບໍ່ມີກຳນົດ, ຖາມກ່ຽວກັບການຍື່ນ habeas.</span></strong><span class="note en">Under the Zadvydas rule, ICE generally cannot detain you longer than ~6 months if removal is not likely soon. Free pro-se ("do it yourself") habeas toolkits exist.</span><span class="note lo">ພາຍໃຕ້ກົດ Zadvydas, ໂດຍທົ່ວໄປ ICE ກັກຕົວທ່ານດົນກວ່າ ~6 ເດືອນບໍ່ໄດ້ ຖ້າການເນລະເທດບໍ່ໜ້າຈະເກີດໄວໆ.</span></li>
+      <li><strong><span class="en">Make a family preparedness plan.</span><span class="lo">ສ້າງແຜນກຽມພ້ອມຄອບຄົວ.</span></strong><span class="note en">Decide who cares for children, who controls finances, and where your documents are — in case you are detained. Templates are free from ILRC.</span><span class="note lo">ຕັດສິນໃຈວ່າໃຜຈະເບິ່ງແຍງລູກ, ໃຜຄຸ້ມຄອງການເງິນ, ແລະ ເອກະສານຂອງທ່ານຢູ່ໃສ — ໃນກໍລະນີຖືກກັກຕົວ.</span></li>
+    </ol>
+
+    <div class="callout warn">
+      <strong><span class="en">About Lao citizenship and the 7-year rule</span><span class="lo">ກ່ຽວກັບສັນຊາດລາວ ແລະ ກົດ 7 ປີ</span></strong>
+      <span class="en">Lao nationality law can strip citizenship from someone who has been away for more than seven years without permission. This is a complex legal point that may affect whether Laos issues travel documents — raise it with your attorney.</span>
+      <span class="lo">ກົດໝາຍສັນຊາດລາວ ສາມາດຖອນສັນຊາດຈາກຄົນທີ່ຢູ່ຕ່າງປະເທດເກີນ 7 ປີ ໂດຍບໍ່ມີການອະນຸຍາດ. ນີ້ເປັນຈຸດກົດໝາຍທີ່ສັບສົນ — ປຶກສາທະນາຍຄວາມຂອງທ່ານ.</span>
+    </div>
+
+    <h4 class="step"><span class="en">Quick checklist</span><span class="lo">ລາຍການກວດສອບດ່ວນ</span></h4>
+    <div class="check">
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Requested immigration file (FOIA)</span><span class="lo">ຂໍແຟ້ມຄົນເຂົ້າເມືອງ (FOIA)</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Requested criminal records</span><span class="lo">ຂໍປະຫວັດອາຊະຍາກຳ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Spoke with an immigration attorney</span><span class="lo">ລົມກັບທະນາຍຄວາມຄົນເຂົ້າເມືອງ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Explored post-conviction relief / pardon</span><span class="lo">ສຳຫຼວດການບັນເທົາ / ການໃຫ້ອະໄພ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Family preparedness plan written</span><span class="lo">ຂຽນແຜນກຽມພ້ອມຄອບຄົວແລ້ວ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Saved Rapid Response Network number in phone</span><span class="lo">ບັນທຶກເບີ Rapid Response Network ໃນໂທລະສັບ</span></span></span></label>
+    </div>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+  <!-- ===== PATH 2: LOVED ONE DETAINED ===== -->
+  <section class="section" id="family-us">
+    <span class="kicker"><span class="en">Path 2 · For families in the U.S.</span><span class="lo">ເສັ້ນທາງ 2 · ສຳລັບຄອບຄົວໃນສະຫະລັດ</span></span>
+    <h2>📋 <span class="en">Your loved one has been detained</span><span class="lo">ຄົນຮັກຂອງທ່ານຖືກກັກຕົວ</span></h2>
+    <p class="intro"><span class="en">The first hours and days matter. Here is the order to do things in.</span><span class="lo">ຊົ່ວໂມງ ແລະ ມື້ທຳອິດສຳຄັນ. ນີ້ແມ່ນລຳດັບສິ່ງທີ່ຕ້ອງເຮັດ.</span></p>
+
+    <ol class="steps">
+      <li><strong><span class="en">Call your local Rapid Response Network immediately.</span><span class="lo">ໂທຫາ Rapid Response Network ໃນທ້ອງຖິ່ນທັນທີ.</span></strong><span class="note en">They may be able to provide same-day help when someone is arrested.</span><span class="note lo">ເຂົາອາດໃຫ້ຄວາມຊ່ວຍເຫຼືອໃນມື້ດຽວກັນເມື່ອມີຄົນຖືກຈັບ.</span></li>
+      <li><strong><span class="en">Locate the person in ICE custody.</span><span class="lo">ຊອກຫາຄົນທີ່ຢູ່ໃນການກັກຕົວຂອງ ICE.</span></strong><span class="note en">Use ICE's Online Detainee Locator (you'll need their full name + country of birth, or their A-number). NILC publishes a guide: "How to find a loved one after a U.S. immigration arrest."</span><span class="note lo">ໃຊ້ ICE Online Detainee Locator (ຕ້ອງມີຊື່ເຕັມ + ປະເທດເກີດ ຫຼື ເລກ A). NILC ມີຄູ່ມື.</span></li>
+      <li><strong><span class="en">Find legal representation.</span><span class="lo">ຫາຕົວແທນທາງກົດໝາຍ.</span></strong><span class="note en">In California, the Asian Law Caucus takes Southeast Asian cases (415-896-1701). Elsewhere, use the National Immigration Legal Services Directory.</span><span class="note lo">ໃນຄາລິຟໍເນຍ, Asian Law Caucus ຮັບກໍລະນີ (415-896-1701). ບ່ອນອື່ນ, ໃຊ້ National Immigration Legal Services Directory.</span></li>
+      <li><strong><span class="en">Gather their documents.</span><span class="lo">ເກັບລວມເອກະສານຂອງເຂົາ.</span></strong><span class="note en">Immigration paperwork, A-number, any court records, birth certificate, refugee/green card documents, medical records and a list of medications.</span><span class="note lo">ເອກະສານຄົນເຂົ້າເມືອງ, ເລກ A, ບັນທຶກສານ, ໃບເກີດ, ເອກະສານ green card, ບັນທຶກການແພດ ແລະ ລາຍການຢາ.</span></li>
+      <li><strong><span class="en">Ask the attorney about release options.</span><span class="lo">ຖາມທະນາຍຄວາມກ່ຽວກັບທາງເລືອກການປ່ອຍຕົວ.</span></strong><span class="note en">Bond, Post-Order Custody Review (POCR), and Zadvydas habeas petitions can sometimes win release from indefinite detention.</span><span class="note lo">ເງິນປະກັນ, POCR, ແລະ habeas Zadvydas ບາງຄັ້ງສາມາດໄດ້ຮັບການປ່ອຍຕົວ.</span></li>
+    </ol>
+
+    <div class="callout tip">
+      <strong><span class="en">Keep one shared folder</span><span class="lo">ເກັບໂຟນເດີຮ່ວມກັນອັນດຽວ</span></strong>
+      <span class="en">Put scans of every document, the A-number, attorney contacts, and detention facility info in one place the whole family can reach. This is the single biggest thing that stops everyone from "starting from scratch" each time.</span>
+      <span class="lo">ໃສ່ສຳເນົາທຸກເອກະສານ, ເລກ A, ຂໍ້ມູນທະນາຍຄວາມ, ແລະ ຂໍ້ມູນສະຖານທີ່ກັກຕົວ ໄວ້ບ່ອນດຽວທີ່ທັງຄອບຄົວເຂົ້າເຖິງໄດ້. ນີ້ແມ່ນສິ່ງສຳຄັນທີ່ສຸດທີ່ຊ່ວຍບໍ່ໃຫ້ທຸກຄົນ "ເລີ່ມໃໝ່ຈາກສູນ" ທຸກຄັ້ງ.</span>
+    </div>
+
+    <h4 class="step"><span class="en">Document checklist</span><span class="lo">ລາຍການກວດສອບເອກະສານ</span></h4>
+    <div class="check">
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">A-number (Alien Registration Number)</span><span class="lo">ເລກ A (Alien Registration Number)</span></span><br><span class="sub"><span class="en">Needed to locate them and for almost everything legal.</span><span class="lo">ຈຳເປັນເພື່ອຊອກຫາເຂົາ ແລະ ສຳລັບເລື່ອງກົດໝາຍເກືອບທັງໝົດ.</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Immigration file (FOIA) & any court orders</span><span class="lo">ແຟ້ມຄົນເຂົ້າເມືອງ (FOIA) ແລະ ຄຳສັ່ງສານ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Birth certificate / refugee records / green card</span><span class="lo">ໃບເກີດ / ບັນທຶກຊາວອົບພະຍົບ / green card</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Criminal records (certified dispositions)</span><span class="lo">ປະຫວັດອາຊະຍາກຳ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Medical records + medication list</span><span class="lo">ບັນທຶກການແພດ + ລາຍການຢາ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Names & numbers for sponsor family in Laos</span><span class="lo">ຊື່ ແລະ ເບີ ຂອງຄອບຄົວຜູ້ອຸປະຖຳໃນລາວ</span></span></span></label>
+    </div>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+  <!-- ===== PATH 3: SPONSOR FAMILY IN LAOS ===== -->
+  <section class="section" id="sponsor">
+    <span class="kicker"><span class="en">Path 3 · For sponsor families in Laos</span><span class="lo">ເສັ້ນທາງ 3 · ສຳລັບຄອບຄົວຜູ້ອຸປະຖຳໃນລາວ</span></span>
+    <h2>🤝 <span class="en">Your relative is being sent to Laos</span><span class="lo">ຍາດຂອງທ່ານກຳລັງຖືກສົ່ງມາລາວ</span></h2>
+    <p class="intro"><span class="en">Many returnees have never lived in Laos and may not speak Lao. A sponsor is required before they can be released from the arrival facility. Here is what happens and what you'll need to do.</span><span class="lo">ຜູ້ກັບຄືນຫຼາຍຄົນບໍ່ເຄີຍຢູ່ລາວ ແລະ ອາດເວົ້າພາສາລາວບໍ່ໄດ້. ຕ້ອງມີຜູ້ອຸປະຖຳກ່ອນຈຶ່ງຈະຖືກປ່ອຍອອກຈາກສະຖານທີ່ຮັບ. ນີ້ແມ່ນສິ່ງທີ່ຈະເກີດຂຶ້ນ ແລະ ສິ່ງທີ່ທ່ານຕ້ອງເຮັດ.</span></p>
+
+    <h4 class="step"><span class="en">What happens when they land</span><span class="lo">ສິ່ງທີ່ເກີດຂຶ້ນເມື່ອເຂົາລົງຮອດ</span></h4>
+    <ol class="steps">
+      <li><strong><span class="en">Met by immigration officials at the airport.</span><span class="lo">ເຈົ້າໜ້າທີ່ກວດຄົນເຂົ້າເມືອງຕ້ອນຮັບທີ່ສະໜາມບິນ.</span></strong><span class="note en">Officials review travel documents, take fingerprints and photos, and verify identity.</span><span class="note lo">ເຈົ້າໜ້າທີ່ກວດເອກະສານເດີນທາງ, ເກັບລາຍນິ້ວມື ແລະ ຮູບ, ແລະ ຢັ້ງຢືນຕົວຕົນ.</span></li>
+      <li><strong><span class="en">Interview and screening (about 1–3 hours).</span><span class="lo">ສຳພາດ ແລະ ກວດກາ (ປະມານ 1–3 ຊົ່ວໂມງ).</span></strong><span class="note en">Questions about background, reason for deportation, and plans to stay.</span><span class="note lo">ຄຳຖາມກ່ຽວກັບປະຫວັດ, ເຫດຜົນການເນລະເທດ, ແລະ ແຜນການຢູ່.</span></li>
+      <li><strong><span class="en">Held at a temporary facility until a sponsor comes forward.</span><span class="lo">ຖືກກັກໄວ້ທີ່ສະຖານທີ່ຊົ່ວຄາວ ຈົນກວ່າຜູ້ອຸປະຖຳມາ.</span></strong><span class="note en">Stays range from about two weeks to three months. They cannot be released without a sponsor.</span><span class="note lo">ການຢູ່ກິນເວລາປະມານສອງອາທິດ ຫາ ສາມເດືອນ. ປ່ອຍບໍ່ໄດ້ຖ້າບໍ່ມີຜູ້ອຸປະຖຳ.</span></li>
+      <li><strong><span class="en">Given temporary identification.</span><span class="lo">ໄດ້ຮັບເອກະສານປະຈຳຕົວຊົ່ວຄາວ.</span></strong><span class="note en">Keep this document extremely safe — it proves legal status and is needed for everything next.</span><span class="note lo">ເກັບເອກະສານນີ້ໃຫ້ປອດໄພທີ່ສຸດ — ມັນພິສູດສະຖານະທາງກົດໝາຍ ແລະ ຈຳເປັນສຳລັບທຸກຢ່າງຕໍ່ໄປ.</span></li>
+    </ol>
+
+    <h4 class="step"><span class="en">Your responsibilities as a sponsor</span><span class="lo">ໜ້າທີ່ຂອງທ່ານໃນຖານະຜູ້ອຸປະຖຳ</span></h4>
+    <ol class="steps">
+      <li><strong><span class="en">Come forward to sponsor and secure their release.</span><span class="lo">ມາເປັນຜູ້ອຸປະຖຳ ແລະ ຮັບປະກັນການປ່ອຍຕົວ.</span></strong><span class="note en">A family member, relative, or any willing person can sponsor.</span><span class="note lo">ສະມາຊິກຄອບຄົວ, ຍາດ, ຫຼື ຄົນທີ່ເຕັມໃຈ ສາມາດເປັນຜູ້ອຸປະຖຳໄດ້.</span></li>
+      <li><strong><span class="en">Register them with the Village Chief (Naiban).</span><span class="lo">ລົງທະບຽນກັບນາຍບ້ານ.</span></strong><span class="note en">This is the first and most important local step. It establishes residency — required for a permanent ID and most services. Returnees must check in with the Village Chief every 3 months.</span><span class="note lo">ນີ້ແມ່ນຂັ້ນຕອນທ້ອງຖິ່ນທຳອິດ ແລະ ສຳຄັນທີ່ສຸດ. ມັນສ້າງທີ່ຢູ່ອາໄສ — ຈຳເປັນສຳລັບບັດປະຈຳຕົວຖາວອນ. ຜູ້ກັບຄືນຕ້ອງລາຍງານຕົວກັບນາຍບ້ານທຸກ 3 ເດືອນ.</span></li>
+      <li><strong><span class="en">Register at the District Office (Muang).</span><span class="lo">ລົງທະບຽນທີ່ຫ້ອງການເມືອງ.</span></strong><span class="note en">Needed for formal documentation and access to services.</span><span class="note lo">ຈຳເປັນສຳລັບເອກະສານທາງການ ແລະ ການເຂົ້າເຖິງບໍລິການ.</span></li>
+      <li><strong><span class="en">Help them apply for a permanent ID.</span><span class="lo">ຊ່ວຍເຂົາສະໝັກບັດປະຈຳຕົວຖາວອນ.</span></strong><span class="note en">Usually needs: temporary ID, proof of residence, birth certificate (if any), photos, and a sponsor letter. Submitted to the Ministry of Public Security. Can take weeks to months.</span><span class="note lo">ໂດຍປົກກະຕິຕ້ອງມີ: ບັດຊົ່ວຄາວ, ຫຼັກຖານທີ່ຢູ່, ໃບເກີດ (ຖ້າມີ), ຮູບ, ແລະ ໜັງສືຮັບຮອງຈາກຜູ້ອຸປະຖຳ. ຍື່ນຕໍ່ກະຊວງປ້ອງກັນຄວາມສະຫງົບ. ໃຊ້ເວລາຫຼາຍອາທິດ ຫາ ຫຼາຍເດືອນ.</span></li>
+      <li><strong><span class="en">Set up the basics: housing, SIM card, money access.</span><span class="lo">ຈັດການພື້ນຖານ: ທີ່ຢູ່, ຊິມກາດ, ການເຂົ້າເຖິງເງິນ.</span></strong><span class="note en">Renting is easier than buying (foreigners cannot own land). A prepaid SIM can be bought with the temporary ID. A bank account usually requires a permanent ID, so plan how to send money in the meantime.</span><span class="note lo">ການເຊົ່າງ່າຍກວ່າການຊື້ (ຄົນຕ່າງປະເທດເປັນເຈົ້າຂອງທີ່ດິນບໍ່ໄດ້). ຊື້ຊິມແບບເຕີມເງິນດ້ວຍບັດຊົ່ວຄາວໄດ້. ບັນຊີທະນາຄານໂດຍປົກກະຕິຕ້ອງມີບັດຖາວອນ.</span></li>
+    </ol>
+
+    <div class="callout tip">
+      <strong><span class="en">Contact a returnee support group early</span><span class="lo">ຕິດຕໍ່ກຸ່ມຊ່ວຍເຫຼືອຜູ້ກັບຄືນແຕ່ເນີ່ນໆ</span></strong>
+      <span class="en">ROOTS (Vientiane) and the Collective Freedom Laos Project help with pre-arrival orientation, sponsorship and family reunification, transitional housing, permanent-ID guidance, jobs, and care packages. Email <a href="mailto:rootslaos@gmail.com">rootslaos@gmail.com</a>. They are run by returnees who have lived this.</span>
+      <span class="lo">ROOTS (ວຽງຈັນ) ແລະ Collective Freedom Laos Project ຊ່ວຍດ້ານການແນະນຳກ່ອນມາຮອດ, ການອຸປະຖຳ ແລະ ການກັບມາລວມຄອບຄົວ, ທີ່ຢູ່ຊົ່ວຄາວ, ການແນະນຳບັດຖາວອນ, ວຽກເຮັດ, ແລະ ຊຸດເຄື່ອງໃຊ້. ອີເມວ <a href="mailto:rootslaos@gmail.com">rootslaos@gmail.com</a>. ດຳເນີນການໂດຍຜູ້ກັບຄືນທີ່ໄດ້ຜ່ານປະສົບການນີ້.</span>
+    </div>
+
+    <h4 class="step"><span class="en">What to send / pack with them</span><span class="lo">ສິ່ງທີ່ຄວນສົ່ງ / ຫໍ່ໄປນຳ</span></h4>
+    <div class="check">
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Copies of all ID and deportation documents</span><span class="lo">ສຳເນົາບັດປະຈຳຕົວ ແລະ ເອກະສານເນລະເທດທັງໝົດ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Essential medication + doctor's note</span><span class="lo">ຢາທີ່ຈຳເປັນ + ໃບຮັບຮອງຈາກໝໍ</span></span><br><span class="sub"><span class="en">Translate prescriptions into Lao if possible.</span><span class="lo">ແປໃບສັ່ງຢາເປັນພາສາລາວຖ້າເປັນໄປໄດ້.</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">A written list of important phone numbers</span><span class="lo">ລາຍການເບີໂທສຳຄັນທີ່ຂຽນໄວ້</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Small amount of Lao Kip or USD</span><span class="lo">ເງິນກີບ ຫຼື ໂດລາ ຈຳນວນໜ້ອຍ</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Plug adapters (Type A/B/C/E/F, 230V)</span><span class="lo">ຫົວປລັກ (Type A/B/C/E/F, 230V)</span></span></span></label>
+      <label><input type="checkbox"><span><span class="ttl"><span class="en">Phones set up with Signal, WhatsApp, Google Translate / SayMe</span><span class="lo">ໂທລະສັບທີ່ຕິດຕັ້ງ Signal, WhatsApp, Google Translate / SayMe</span></span></span></label>
+    </div>
+    <div class="callout warn">
+      <strong><span class="en">Avoid bringing</span><span class="lo">ສິ່ງທີ່ຄວນຫຼີກລ່ຽງ</span></strong>
+      <span class="en">No drugs, firearms, or culturally offensive materials. Cash over $10,000 must be declared. Discretion is advised with visible tattoos, especially gang/violence/drug imagery and the three-elephants symbol.</span>
+      <span class="lo">ບໍ່ມີຢາເສບຕິດ, ອາວຸດ, ຫຼື ສິ່ງທີ່ຂັດກັບວັດທະນະທຳ. ເງິນສົດເກີນ $10,000 ຕ້ອງແຈ້ງ. ຄວນລະມັດລະວັງກັບລາຍສັກທີ່ເຫັນໄດ້ ໂດຍສະເພາະຮູບແກ໊ງ/ຄວາມຮຸນແຮງ/ຢາເສບຕິດ ແລະ ສັນຍາລັກສາມຊ້າງ.</span>
+    </div>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+  <!-- ===== LIFE IN LAOS QUICK FACTS ===== -->
+  <section class="section" id="life">
+    <span class="kicker"><span class="en">Settling in</span><span class="lo">ການຕັ້ງຖິ່ນຖານ</span></span>
+    <h2>🌏 <span class="en">First weeks in Laos — quick facts</span><span class="lo">ອາທິດທຳອິດໃນລາວ — ຂໍ້ມູນດ່ວນ</span></h2>
+    <table class="facts">
+      <tr><td><span class="en">Money</span><span class="lo">ເງິນ</span></td><td><span class="en">Lao Kip (LAK) for daily life; USD and Thai Baht also used. ATMs dispense Kip and charge a fee; international Visa/Mastercard usually work. A bank account needs a permanent ID.</span><span class="lo">ໃຊ້ກີບ (LAK) ປະຈຳວັນ; ໂດລາ ແລະ ບາດ ກໍໃຊ້ໄດ້. ຕູ້ ATM ຈ່າຍກີບ ແລະ ເກັບຄ່າທຳນຽມ. ບັນຊີທະນາຄານຕ້ອງມີບັດຖາວອນ.</span></td></tr>
+      <tr><td><span class="en">Phone / Internet</span><span class="lo">ໂທລະສັບ / ອິນເຕີເນັດ</span></td><td><span class="en">Prepaid SIM (~$1–3) from Lao Telecom, Unitel, or M-Phone, registered with ID. Useful apps: Signal, WhatsApp, Facebook Messenger, Google Maps, BCEL One (banking), Loca (rides), SayMe (Lao translation).</span><span class="lo">ຊິມເຕີມເງິນ (~$1–3) ຈາກ Lao Telecom, Unitel, ຫຼື M-Phone, ລົງທະບຽນດ້ວຍບັດ. ແອັບ: Signal, WhatsApp, Google Maps, BCEL One, Loca, SayMe.</span></td></tr>
+      <tr><td><span class="en">Housing</span><span class="lo">ທີ່ຢູ່ອາໄສ</span></td><td><span class="en">Rent through local connections at first. Register your address with the village authorities. Buying land is restricted for foreign nationals.</span><span class="lo">ເຊົ່າຜ່ານສາຍສຳພັນທ້ອງຖິ່ນກ່ອນ. ລົງທະບຽນທີ່ຢູ່ກັບອຳນາດການປົກຄອງບ້ານ. ການຊື້ທີ່ດິນຖືກຈຳກັດສຳລັບຄົນຕ່າງປະເທດ.</span></td></tr>
+      <tr><td><span class="en">Work</span><span class="lo">ວຽກເຮັດງານທຳ</span></td><td><span class="en">Common paths: agriculture, manual labor, hospitality/tourism, teaching English, or small business. Lao language skills strongly affect formal jobs.</span><span class="lo">ເສັ້ນທາງທົ່ວໄປ: ກະສິກຳ, ແຮງງານ, ການບໍລິການ/ທ່ອງທ່ຽວ, ສອນພາສາອັງກິດ, ຫຼື ທຸລະກິດນ້ອຍ. ທັກສະພາສາລາວມີຜົນຕໍ່ວຽກທາງການ.</span></td></tr>
+      <tr><td><span class="en">Health</span><span class="lo">ສຸຂະພາບ</span></td><td><span class="en">Healthcare is not free. Public hospitals are cheaper (best options in Vientiane); private/international clinics cost more. Bring an initial supply of any chronic medication. Tap water is not safe to drink — use bottled or boiled water.</span><span class="lo">ການແພດບໍ່ຟຣີ. ໂຮງໝໍລັດຖືກກວ່າ (ດີທີ່ສຸດຢູ່ວຽງຈັນ); ຄລີນິກເອກະຊົນແພງກວ່າ. ນຳຢາປະຈຳໂຕມາໃຫ້ພຽງພໍຕອນຕົ້ນ. ນ້ຳກ໊ອກດື່ມບໍ່ໄດ້ — ໃຊ້ນ້ຳຂວດ ຫຼື ນ້ຳຕົ້ມ.</span></td></tr>
+      <tr><td><span class="en">Culture</span><span class="lo">ວັດທະນະທຳ</span></td><td><span class="en">Modest dress (cover shoulders and knees), especially at temples. Learning basic Lao greatly helps. Some returnees face stigma; respectful conduct eases integration.</span><span class="lo">ນຸ່ງຮົ່ມສຸພາບ (ປົກໄຫຼ່ ແລະ ຫົວເຂົ່າ) ໂດຍສະເພາະທີ່ວັດ. ການຮຽນພາສາລາວພື້ນຖານຊ່ວຍຫຼາຍ. ຜູ້ກັບຄືນບາງຄົນພົບການລັງກຽດ; ການປະພຶດທີ່ສຸພາບຊ່ວຍໃຫ້ການປັບໂຕງ່າຍຂຶ້ນ.</span></td></tr>
+    </table>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+  <!-- ===== ORG DIRECTORY ===== -->
+  <section class="section" id="orgs">
+    <span class="kicker"><span class="en">Who can help</span><span class="lo">ໃຜຊ່ວຍໄດ້</span></span>
+    <h2>📇 <span class="en">Organizations & hotlines</span><span class="lo">ອົງກອນ ແລະ ສາຍດ່ວນ</span></h2>
+    <p class="intro"><span class="en">These are established groups already doing this work. Always confirm current phone numbers and intake processes directly.</span><span class="lo">ນີ້ແມ່ນກຸ່ມທີ່ເຮັດວຽກນີ້ຢູ່ແລ້ວ. ໃຫ້ຢືນຢັນເບີໂທ ແລະ ຂັ້ນຕອນປະຈຸບັນໂດຍກົງສະເໝີ.</span></p>
+    <div class="orgs">
+      <div class="org">
+        <span class="tag laos"><span class="en">In Laos</span><span class="lo">ໃນລາວ</span></span>
+        <h4>ROOTS + Collective Freedom Laos Project</h4>
+        <p><span class="en">Returnee-led reintegration: pre-arrival orientation, sponsorship & family reunification, housing, permanent-ID guidance, jobs, care packages.</span><span class="lo">ການກັບຄືນສູ່ສັງຄົມທີ່ນຳໂດຍຜູ້ກັບຄືນ: ການແນະນຳ, ການອຸປະຖຳ, ທີ່ຢູ່, ບັດຖາວອນ, ວຽກ, ຊຸດເຄື່ອງໃຊ້.</span></p>
+        <p class="contact">✉ <a href="mailto:rootslaos@gmail.com">rootslaos@gmail.com</a><br>🌐 collective-freedom.org</p>
+      </div>
+      <div class="org">
+        <span class="tag"><span class="en">Legal · CA + national</span><span class="lo">ກົດໝາຍ</span></span>
+        <h4>Asian Law Caucus (ALC)</h4>
+        <p><span class="en">Takes Southeast Asian removal cases in California; publishes FOIA, habeas, and pardon toolkits used nationwide.</span><span class="lo">ຮັບກໍລະນີໃນຄາລິຟໍເນຍ; ມີຄູ່ມື FOIA, habeas, ແລະ ການໃຫ້ອະໄພ.</span></p>
+        <p class="contact">☎ <a href="tel:4158961701">(415) 896-1701</a><br>🌐 asianlawcaucus.org</p>
+      </div>
+      <div class="org">
+        <span class="tag"><span class="en">Resources & advocacy</span><span class="lo">ຊັບພະຍາກອນ</span></span>
+        <h4>SEARAC</h4>
+        <p><span class="en">Southeast Asian Resource Action Center — deportation resource guides and policy advocacy.</span><span class="lo">ສູນຊັບພະຍາກອນອາຊີຕາເວັນອອກສ່ຽງໃຕ້ — ຄູ່ມື ແລະ ການສະໜັບສະໜູນນະໂຍບາຍ.</span></p>
+        <p class="contact">✉ <a href="mailto:immigration@searac.org">immigration@searac.org</a><br>🌐 searac.org</p>
+      </div>
+      <div class="org">
+        <span class="tag"><span class="en">Find an attorney</span><span class="lo">ຫາທະນາຍຄວາມ</span></span>
+        <h4>National Immigration Legal Services Directory</h4>
+        <p><span class="en">Search free and low-cost immigration legal help by state — for families outside California.</span><span class="lo">ຄົ້ນຫາຄວາມຊ່ວຍເຫຼືອທາງກົດໝາຍຟຣີ ແລະ ລາຄາຖືກ ຕາມລັດ.</span></p>
+        <p class="contact">🌐 immigrationadvocates.org/legaldirectory</p>
+      </div>
+      <div class="org">
+        <span class="tag"><span class="en">Know Your Rights</span><span class="lo">ຮູ້ສິດ</span></span>
+        <h4>MN8 / Minnesota8 · ILRC</h4>
+        <p><span class="en">Know-Your-Rights materials and red cards in English, Hmong, Khmer, Vietnamese; family-preparedness plan templates.</span><span class="lo">ເອກະສານ "ຮູ້ສິດ" ແລະ ບັດແດງ ເປັນຫຼາຍພາສາ; ແບບຟອມແຜນກຽມພ້ອມຄອບຄົວ.</span></p>
+        <p class="contact">🌐 minnesota8.org · ilrc.org</p>
+      </div>
+      <div class="org">
+        <span class="tag"><span class="en">Locate / detention</span><span class="lo">ຊອກຫາ</span></span>
+        <h4>NILC · Freedom for Immigrants</h4>
+        <p><span class="en">Guides to finding a loved one after an immigration arrest and navigating the detention system.</span><span class="lo">ຄູ່ມືຊອກຫາຄົນຮັກຫຼັງການຖືກຈັບ ແລະ ການນຳທາງລະບົບກັກຕົວ.</span></p>
+        <p class="contact">🌐 nilc.org · freedomforimmigrants.org</p>
+      </div>
+    </div>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <span class="kicker"><span class="en">Common questions</span><span class="lo">ຄຳຖາມທົ່ວໄປ</span></span>
+    <h2>❓ <span class="en">Frequently asked</span><span class="lo">ຄຳຖາມທີ່ພົບເລື້ອຍ</span></h2>
+
+    <details class="faq"><summary><span class="en">I was born in a refugee camp in Thailand. Am I a citizen there?</span><span class="lo">ຂ້ອຍເກີດໃນຄ້າຍອົບພະຍົບໃນໄທ. ຂ້ອຍເປັນພົນລະເມືອງທີ່ນັ້ນບໍ?</span></summary>
+      <div class="body"><span class="en">No. Countries like Thailand, Hong Kong, and the Philippines do not automatically grant citizenship to people born in refugee camps there.</span><span class="lo">ບໍ່. ປະເທດເຊັ່ນ ໄທ, ຮົງກົງ, ແລະ ຟິລິບປິນ ບໍ່ໄດ້ໃຫ້ສັນຊາດໂດຍອັດຕະໂນມັດແກ່ຄົນທີ່ເກີດໃນຄ້າຍອົບພະຍົບ.</span></div>
+    </details>
+    <details class="faq"><summary><span class="en">Can I be deported to Laos if I was never born there?</span><span class="lo">ຂ້ອຍຖືກເນລະເທດໄປລາວໄດ້ບໍ ຖ້າຂ້ອຍບໍ່ໄດ້ເກີດທີ່ນັ້ນ?</span></summary>
+      <div class="body"><span class="en">It is possible. Laos has at times accepted individuals born outside the country. At the same time, Lao nationality law can strip citizenship after seven years away without permission. This is a genuinely complex point — get a lawyer to assess your specific situation.</span><span class="lo">ເປັນໄປໄດ້. ບາງຄັ້ງລາວໄດ້ຮັບຄົນທີ່ເກີດນອກປະເທດ. ໃນຂະນະດຽວກັນ ກົດໝາຍສັນຊາດລາວ ສາມາດຖອນສັນຊາດຫຼັງຈາກຢູ່ຕ່າງປະເທດເຈັດປີ. ໃຫ້ທະນາຍຄວາມປະເມີນສະຖານະການຂອງທ່ານ.</span></div>
+    </details>
+    <details class="faq"><summary><span class="en">Does an expungement stop deportation?</span><span class="lo">ການລົບລ້າງປະຫວັດຢຸດການເນລະເທດໄດ້ບໍ?</span></summary>
+      <div class="body"><span class="en">Usually not. For immigration purposes, a simple expungement generally does not help. Vacating the conviction, or a pardon, is more likely to matter. An attorney can tell you which applies.</span><span class="lo">ໂດຍປົກກະຕິບໍ່. ສຳລັບຈຸດປະສົງຄົນເຂົ້າເມືອງ ການລົບລ້າງທຳມະດາມັກບໍ່ຊ່ວຍ. ການລົບລ້າງການຕັດສິນ ຫຼື ການໃຫ້ອະໄພ ມີໂອກາດສຳຄັນກວ່າ.</span></div>
+    </details>
+    <details class="faq"><summary><span class="en">Can a returnee in Laos sponsor another family member later?</span><span class="lo">ຜູ້ກັບຄືນໃນລາວ ສາມາດອຸປະຖຳສະມາຊິກຄອບຄົວອື່ນພາຍຫຼັງໄດ້ບໍ?</span></summary>
+      <div class="body"><span class="en">This comes up often and the answer depends on their own documentation status and local rules. Ask ROOTS / Collective Freedom and a licensed Lao attorney — do not assume.</span><span class="lo">ເລື່ອງນີ້ມັກຖືກຖາມ ແລະ ຄຳຕອບຂຶ້ນກັບສະຖານະເອກະສານ ແລະ ກົດທ້ອງຖິ່ນ. ຖາມ ROOTS / Collective Freedom ແລະ ທະນາຍຄວາມລາວ.</span></div>
+    </details>
+    <details class="faq"><summary><span class="en">What if they have a chronic illness (asthma, diabetes)?</span><span class="lo">ຖ້າເຂົາມີພະຍາດຊຳເຮື້ອ (ຫືດ, ເບົາຫວານ) ເຮັດແນວໃດ?</span></summary>
+      <div class="body"><span class="en">Send an initial supply of medication with a doctor's note, ideally translated into Lao. Specialized drugs can be hard to find; a local doctor and prescription will be needed for ongoing care. Mental-health support is limited, so family and community matter a lot.</span><span class="lo">ສົ່ງຢາໃຫ້ພຽງພໍຕອນຕົ້ນ ພ້ອມໃບຮັບຮອງຈາກໝໍ ແປເປັນພາສາລາວ. ຢາສະເພາະອາດຫາຍາກ; ຕ້ອງມີໝໍ ແລະ ໃບສັ່ງຢາທ້ອງຖິ່ນ. ການຊ່ວຍເຫຼືອດ້ານສຸຂະພາບຈິດມີຈຳກັດ.</span></div>
+    </details>
+    <a class="backtop" href="#top">↑ <span class="en">Back to top</span><span class="lo">ກັບໄປເທິງ</span></a>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong><span class="en">Returning Home</span><span class="lo">ກັບຄືນບ້ານ</span></strong> — <span class="en">a prototype resource hub for Lao families navigating deportation.</span><span class="lo">ສູນຊັບພະຍາກອນຕົ້ນແບບສຳລັບຄອບຄົວລາວທີ່ປະເຊີນກັບການເນລະເທດ.</span></p>
+    <p style="font-size:13px;max-width:760px">
+      <span class="en">Content compiled from public materials by the Asian Law Caucus, SEARAC, Collective Freedom &amp; ROOTS, the Immigrant Legal Resource Center, NILC, and MN8. This is a prototype, not an official service, and not legal advice. The Lao translation is a working draft and should be reviewed by a native Lao speaker before public use.</span>
+      <span class="lo">ເນື້ອຫາລວບລວມຈາກເອກະສານສາທາລະນະຂອງ Asian Law Caucus, SEARAC, Collective Freedom &amp; ROOTS, ILRC, NILC, ແລະ MN8. ນີ້ແມ່ນຕົ້ນແບບ, ບໍ່ແມ່ນບໍລິການທາງການ ແລະ ບໍ່ແມ່ນຄຳແນະນຳທາງກົດໝາຍ. ການແປພາສາລາວເປັນສະບັບຮ່າງ ແລະ ຄວນໃຫ້ຄົນລາວເຈົ້າຂອງພາສາກວດສອບກ່ອນນຳໃຊ້.</span>
+    </p>
+  </div>
+</footer>
+
+<a id="top"></a>
+<script>
+  function setLang(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = (l==='lo') ? 'lo' : 'en';
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.getElementById('btn-lo').classList.toggle('active', l==='lo');
+  }
+</script>
+</body>
+</html>
